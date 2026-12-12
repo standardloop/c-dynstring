@@ -74,9 +74,38 @@ extern void DynStringFree(DynString *str)
     }
 }
 
+static size_t locationOfFirstNullChar(DynString *str)
+{
+    if (str == NULL)
+    {
+        return 0;
+    }
+    return strlen(str->value);
+    // for (size_t i = 0; i < str->size; i++)
+    // {
+    //     if (str->value[i] == NULL_CHAR)
+    //     {
+    //         return i;
+    //     }
+    // }
+    // return 0; // ?
+}
+
 extern char *DynStringToCString(DynString *str)
 {
-    return str->value;
+    if (str->value == NULL)
+    {
+        return NULL;
+    }
+    size_t len = locationOfFirstNullChar(str);
+    char *out = malloc(len + 1);
+    if (out == NULL)
+    {
+        return NULL;
+    }
+    memcpy(out, str->value, len);
+    out[len] = '\0';
+    return out;
 }
 
 extern void DynStringShiftLeft(DynString *str, size_t index)

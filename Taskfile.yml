@@ -1,7 +1,7 @@
 ---
 version: "3"
 
-silent: true
+silent: false
 
 includes:
   c: '{{ if eq .CI "true" }}https://raw.githubusercontent.com/standardloop/taskfiles/refs/heads/main/c.yml{{ else }}../taskfiles/c.yml{{ end }}'
@@ -34,6 +34,7 @@ tasks:
     cmds:
       - echo "no deps"
 
+
   release:
     desc: "Release the dylib, used by GitHub actions."
     deps:
@@ -48,6 +49,8 @@ tasks:
       - c:dependencies:testing
     cmds:
       - task: c:test:build
+        vars:
+          DYN_LIBS_USED: "-lstandardloop-logger -lstandardloop-testing"
 
   test:run:
     desc: "Runs the test program."
