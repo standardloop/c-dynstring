@@ -34,7 +34,6 @@ tasks:
     cmds:
       - echo "no deps"
 
-
   release:
     desc: "Release the dylib, used by GitHub actions."
     deps:
@@ -116,7 +115,7 @@ tasks:
     deps:
       - test:build
     vars:
-      DYLIBS: ["libstandardloop-testing.dylib"]
+      DYLIBS: ["libstandardloop-logger.dylib", "libstandardloop-testing.dylib"]
     cmds:
       - |
         {{range .DYLIBS}}
