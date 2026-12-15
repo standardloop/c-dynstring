@@ -1,3 +1,4 @@
+#include <_stdio.h>
 #include <stdio.h>
 
 #include "./dynstring.h"
@@ -139,5 +140,26 @@ extern void DynStringTrimEnd(DynString *str)
                 }
             }
         }
+    }
+}
+
+extern void DynStringWipe(DynString *str)
+{
+    if (str != NULL && str->value != NULL)
+    {
+        for (size_t i = 0; i < str->size; i++)
+        {
+            str->value[i] = NULL_CHAR;
+        }
+    }
+}
+
+extern void DynStringResetAndRecreate(DynString **str)
+{
+    if (str != NULL)
+    {
+        DynString *new_str = DynStringDefaultInit();
+        DynStringFree(*str);
+        *str = new_str;
     }
 }

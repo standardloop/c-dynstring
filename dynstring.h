@@ -26,6 +26,9 @@ extern void DynStringTrimEnd(DynString *str);
 extern void DynStringShiftLeft(DynString *str, size_t index);
 extern DynString *DynStringDefaultInit();
 
+extern void DynStringWipe(DynString *str);
+extern void DynStringResetAndRecreate(DynString **str);
+
 /// @cond INTERNAL
 extern void TestDynString(void);
 /// @endcond

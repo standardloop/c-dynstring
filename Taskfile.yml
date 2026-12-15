@@ -67,6 +67,8 @@ tasks:
       - c:dependencies:testing
     cmds:
       - task: c:test:build-sanitize
+        vars:
+          DYN_LIBS_USED: "-lstandardloop-logger -lstandardloop-testing"
 
   test:run-sanitize:
     desc: "Runs the test program with address sanitizers."

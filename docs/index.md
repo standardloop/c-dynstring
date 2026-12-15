@@ -64,6 +64,22 @@ void DynStringShiftLeft(DynString * str, size_t index)
 DynString * DynStringDefaultInit()
 ```
 
+---
+
+### DynStringWipe
+
+```cpp
+void DynStringWipe(DynString * str)
+```
+
+---
+
+### DynStringResetAndRecreate
+
+```cpp
+void DynStringResetAndRecreate(DynString ** str)
+```
+
 ## DynString
 
 ```cpp
